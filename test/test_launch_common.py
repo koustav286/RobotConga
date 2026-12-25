@@ -28,10 +28,10 @@ def test_start_poses():
 def test_discovery_servers_keeps_positions():
     assert discovery_servers("") is None
     assert discovery_servers("  ") is None
-    s = "10.42.0.83:11811;127.0.0.1:11811;"
+    s = "192.168.1.10:11811;127.0.0.1:11811;"
     assert discovery_servers(f" {s} ") == s
     assert discovery_servers(";127.0.0.1:11811") == ";127.0.0.1:11811"  # ID 1 only
-    for bad in ("10.42.0.83", "10.42.0.83:port", ":11811"):
+    for bad in ("192.168.1.10", "192.168.1.10:port", ":11811"):
         with pytest.raises(ValueError):
             discovery_servers(bad)
 

@@ -51,3 +51,6 @@ rosbag2_*/
 *.db3
 *.mcap
 bags/
+
+# The two-robot hardware run is kept for reproducibility
+!logs/**/*.mcap
